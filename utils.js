@@ -2,6 +2,7 @@ import path from "path";
 import fsPromises from "fs/promises";
 import { fileURLToPath } from "url";
 import { outputSchema } from "./src/llm/schema.js";
+import { isTimeoutError } from "./src/llm/openai.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,4 +49,73 @@ export const logToQuarantine = async ({ inputMessage, rawOutput, errorDetails })
   } catch (logErr) {
     console.error("Failed to write to quarantine log:", logErr);
   }
+}
+
+// export const isLlmEnabled = () => {
+//   return process.env.LLM_ENABLED !== "false";
+// }
+
+export const fallback = (message) => {
+  const data = {
+    category:"billing",
+    urgency:"normal",
+    confidence:0.8,
+    message,
+    reason:"lorem ipsum dolor set amet."
+  }
+  
+  return outputSchema.safeParse(data)
+}
+
+export function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function parseRetryAfterMs(headers) {
+  if (!headers) return null;
+  const rawHeader =
+    typeof headers.get === "function"
+      ? headers.get("retry-after")
+      : headers["retry-after"] ?? headers["Retry-After"];
+  if (!rawHeader) return null;
+
+  const seconds = Number(rawHeader);
+  if (!Number.isNaN(seconds) && seconds >= 0) {
+    return Math.round(seconds * 1000);
+  }
+
+  const retryDateMs = Date.parse(rawHeader);
+  if (!Number.isNaN(retryDateMs)) {
+    return Math.max(0, retryDateMs - Date.now());
+  }
+
+  return null;
+}
+
+export function isRetryableApiError(err) {
+  if (isTimeoutError(err)) return true;
+
+  const status = err?.status ?? err?.response?.status;
+  if (typeof status !== "number") return false;
+
+  if (status === 400 || status === 401 || status === 403) return false;
+  if (status === 429) return true;
+  if (status >= 500 && status <= 599) return true;
+
+  return false;
+}
+
+export function emitCallCostLog({ durationMs, repaired, telemetry, status }) {
+  console.log(
+    JSON.stringify({
+      event: "llm_call_summary",
+      promptVersion: PROMPT_VERSION,
+      model: process.env.LLM_MODEL,
+      inputTokens: telemetry.inputTokens,
+      outputTokens: telemetry.outputTokens,
+      durationMs,
+      repaired,
+      status,
+    })
+  );
 }
