@@ -1,0 +1,90 @@
+[
+  {
+    "id": "1",
+    "input": "My card was charged twice for my Pro plan this morning. Please refund the duplicate charge.",
+    "expected": {
+      "category": "billing",
+      "urgency": "high",
+      "confidence": 0.95,
+      "reason": "Duplicate subscription charge affecting billing and requiring a refund.",
+      "message": "My card was charged twice for my Pro plan this morning. Please refund the duplicate charge."
+    }
+  },
+  {
+    "id": "2",
+    "input": "Webhook deliveries to our endpoint have been returning 502s since 14:00 UTC.",
+    "expected": {
+      "category": "bug",
+      "urgency": "high",
+      "confidence": 0.75,
+      "reason": "Ongoing webhook delivery failures returning HTTP 502 errors.",
+      "message": "Webhook deliveries to our endpoint have been returning 502s since 14:00 UTC."
+    }
+  },
+  {
+    "id": "3",
+    "input": "I changed my email address yesterday and now my login link says the token is invalid.",
+    "expected": {
+      "category": "feature",
+      "urgency": "medium",
+      "confidence": 0.9,
+      "reason": "Login verification token failure following an email address change.",
+      "message":"I changed my email address yesterday and now my login link says the token is invalid."
+    }
+  },
+  {
+    "id": "4",
+    "input": "Would love an option to export audit logs directly to CSV with custom date filters.",
+    "expected": {
+      "category": "feature",
+      "urgency": "low",
+      "confidence": 0.9,
+      "reason": "Request for a new CSV export capability with date filtering for audit logs.",
+      "message":"Would love an option to export audit logs directly to CSV with custom date filters."
+    }
+  },
+  {
+    "id": "5",
+    "input": "Did that go through?",
+    "expected": {
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "reason": "Ambiguous message with no context about which action or transaction is referenced.",
+      "message":"Did that go through?"
+    }
+  },
+  {
+    "id": "6",
+    "input": "quick question about the thing we talked about earlier",
+    "expected": {
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.25,
+      "reason":"Vague reference to an earlier conversation without enough detail to classify",
+      "message":"quick question about the thing we talked about earlier"
+    }
+  },
+  {
+    "id": "7",
+    "input": "Can you update our billing address on file and reissue last month's VAT invoice?",
+    "expected": {
+      "category": "billing",
+      "urgency": "medium",
+      "confidence": 0.95,
+      "reason": "Request to update billing address details and reissue a prior VAT invoice.",
+      "message": "can you update our billing address on file and reissue last month's VAT invoice?"
+    }
+  },
+  {
+    "id": "8",
+    "input": "I updated my email and I still get notified on my old email",
+    "expected": {
+      "category": "bug",
+      "urgency": "low",
+      "confidence": 0.3,
+      "reason":"Nothing major, just a bugfix will handle this",
+      "message":"I updated my email and I still get notified on my old email"
+    }
+  }
+]
